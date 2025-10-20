@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成語填充遊戲</title>
+    <style>
+        body {
+            font-family: 'Microsoft JhengHei', 'Heiti TC', sans-serif;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            background-color: #fdfaf3;
+            color: #333;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #4a4a4a;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border: 1px dashed #add8e6;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+        .word-bank span {
+            background-color: #e0f0ff;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 1.1em;
+        }
+        .question {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .question input {
+            width: 100px;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            text-align: center;
+            font-size: 1em;
+            font-family: inherit;
+            margin: 0 5px;
+            padding: 2px;
+        }
+        .question input:focus {
+            outline: none;
+            border-bottom-color: #5b9bd5;
+        }
+        .result {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        .answer-btn {
+            margin-left: 10px;
+            padding: 2px 8px;
+            font-size: 0.8em;
+            cursor: pointer;
+            background-color: #5b9bd5;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        .answer-btn:hover {
+            background-color: #4a7baf;
+        }
+        .correct { color: green; }
+        .incorrect { color: red; }
+        button {
+            display: block;
+            margin: 30px auto 10px;
+            padding: 10px 25px;
+            font-size: 1.1em;
+            font-family: inherit;
+            cursor: pointer;
+            background-color: #5b9bd5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #4a7baf;
+        }
+        #answers {
+            display: none;
+            margin-top: 20px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>成語填充遊戲</h1>
+        <p>請根據下方文章內容，找出適當的成語填入橫線上。</p>
+
+        <h2>文章</h2>
+        <img src="passage.png" alt="文章內容" style="width: 100%; border: 1px solid #ccc; margin-bottom: 25px;">
+
+        <div id="quiz">
+            <div class="question">
+                1. 為了確保萬無一失，請你務必再( <input type="text" id="q13" data-answer="檢查"> )一遍所有的細節。
+                <span class="result" id="r13"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q13', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                2. 媽媽( <input type="text" id="q4" data-answer="不厭其煩"> )地叮嚀我要注意安全。
+                <span class="result" id="r4"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q4', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                3. 為了準備明天的( <input type="text" id="q9" data-answer="測驗"> )，他溫習到深夜。
+                <span class="result" id="r9"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q9', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                4. 這次比賽他準備充分，一副( <input type="text" id="q6" data-answer="胸有成竹"> )的樣子；而假期裡無事可做的我，卻感到( <input type="text" id="q7" data-answer="百無聊賴"> )。
+                <span class="result" id="r6"></span><span class="result" id="r7"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer(['q6', 'q7'], this)">顯示答案</button>
+            </div>
+            <div class="question">
+                5. 對於自己犯下的錯誤，他感到非常( <input type="text" id="q11" data-answer="慚愧"> )。
+                <span class="result" id="r11"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q11', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                6. 看到自己的作品獲得冠軍，他臉上不禁露出( <input type="text" id="q1" data-answer="洋洋得意"> )的神情。
+                <span class="result" id="r1"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q1', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                7. 演唱會即將開始，歌迷們都( <input type="text" id="q3" data-answer="迫不及待"> )地想見到偶像。
+                <span class="result" id="r3"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q3', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                8. 自從寵物走失後，她就一直( <input type="text" id="q8" data-answer="悶悶不樂"> )。
+                <span class="result" id="r8"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q8', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                9. 因為( <input type="text" id="q5" data-answer="粗心大意"> )，他把重要的文件忘在了計程車上。
+                <span class="result" id="r5"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q5', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                10. 對於這個突如其來的好消息，他感到( <input type="text" id="q2" data-answer="半信半疑"> )。
+                <span class="result" id="r2"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q2', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                11. 老師仔細地( <input type="text" id="q10" data-answer="審視"> )我的畫作，並給出修改建議。
+                <span class="result" id="r10"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q10', this)">顯示答案</button>
+            </div>
+            <div class="question">
+                12. 出門前，媽媽再次( <input type="text" id="q12" data-answer="叮囑"> )我別忘了帶鑰匙。
+                <span class="result" id="r12"></span>
+                <button class="answer-btn" onclick="toggleSingleAnswer('q12', this)">顯示答案</button>
+            </div>
+        </div>
+
+        <button onclick="checkAnswers()">檢查答案</button>
+
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const inputs = document.querySelectorAll('#quiz input');
+            inputs.forEach((input) => {
+                const resultEl = document.getElementById(`r${input.id.substring(1)}`);
+                if (input.value.trim() === input.dataset.answer) {
+                    resultEl.textContent = '✓';
+                    resultEl.className = 'result correct';
+                } else {
+                    resultEl.textContent = '✗';
+                    resultEl.className = 'result incorrect';
+                }
+            });
+        }
+
+        function toggleSingleAnswer(inputIds, button) {
+            const ids = Array.isArray(inputIds) ? inputIds : [inputIds];
+            const firstInput = document.getElementById(ids[0]);
+            if (!firstInput) return;
+
+            if (button.textContent === '隱藏答案') {
+                ids.forEach(id => {
+                    const input = document.getElementById(id);
+                    if (input) input.value = '';
+                });
+                button.textContent = '顯示答案';
+            } else {
+                ids.forEach(id => {
+                    const input = document.getElementById(id);
+                    if (input) input.value = input.dataset.answer;
+                });
+                button.textContent = '隱藏答案';
+            }
+        }
+    </script>
+
+</body>
+</html>
